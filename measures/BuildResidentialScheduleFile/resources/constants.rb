@@ -14,7 +14,7 @@ module Constants
   HotWaterClothesWasherFlowRateStd = 0.62
   HotWaterClothesWasherMinutesBetweenEventGap = 4
   HotWaterClothesWasherLoadSizeProbability = '0.682926829, 0.227642276, 0.056910569, 0.032520325'
-  OccupancyTypesProbabilities = '0.381, 0.297, 0.165, 0.157'
+  OccupancyTypesProbabilities = '0.282, 0.299, 0.179, 0.240'
   ShowerMinutesBetweenEventGap = 30
   ShowerFlowRateMean = 2.25
   ShowerFlowRateStd = 0.68

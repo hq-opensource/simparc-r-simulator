@@ -258,12 +258,9 @@ class BuildResidentialScheduleFile < OpenStudio::Measure::ModelMeasure
   # @param hpxml_bldg [HPXML::Building] HPXML Building object representing an individual dwelling unit
   # @param args [Hash] Map of :argument_name => value
   def get_generator_inputs(hpxml_bldg, args)
-    if Constants::StateCodesMap.keys.include?(hpxml_bldg.state_code)
-      args[:state] = hpxml_bldg.state_code
-    else
-      # Unhandled state code, fallback to CO
-      args[:state] = 'CO'
-    end
+    # The only state of the resources is CAN (all of Canada, no province): the monthly shifts of
+    # resources/*/state_and_monthly_schedule_shift.csv are zero (not identifiable from the TUS 2022)
+    args[:state] = 'CAN'
     args[:column_names] = args[:schedules_column_names].split(',').map(&:strip) if !args[:schedules_column_names].nil?
 
     if hpxml_bldg.building_occupancy.number_of_residents.nil?

@@ -1109,7 +1109,8 @@ class ScheduleGenerator
     # Generate sink events for each day
     @total_days_in_year.times do |day|
       todays_probable_steps = sink_activity_probable_mins[day * @mkc_ts_per_day..((day + 1) * @mkc_ts_per_day - 1)]
-      todays_probablities = todays_probable_steps.map.with_index { |p, i| p * hourly_onset_prob[i / @mkc_ts_per_hour] }
+      # hourly_onset_prob is indexed from 4 am (like the ATUS tables), whereas the steps are midnight-based
+      todays_probablities = todays_probable_steps.map.with_index { |p, i| p * hourly_onset_prob[((i / @mkc_ts_per_hour) - 4) % 24] }
       # Normalize probabilities and select start time
       prob_sum = todays_probablities.sum(0)
       normalized_probabilities = todays_probablities.map { |p| p * 1 / prob_sum }
